@@ -1,35 +1,121 @@
-პროექტის გასაშვებად ტერმინარში გაუშვთ:
- g++ Emulator.cpp
- ./a.out primes.s
+# Assembly Emulator (C++)
 
- გასატესტად თან ვაყოლებ ლექცია-სემინარებზე დაწერილ ამოცანებს (მინიმუმი ორ რიცხვს შორის, ფაქტორიალი,ფიბონაჩი, მარტივი რიცხვები ინტერვალში).
-გასაშვებად : 
-            ./a.out min.s
-            ./a.out fact.s
-            ./a.out fib.s
-            ./a.out primes.s
+## Overview
 
-ზოგადად მუშაობს შემდეგი ოპერაციები :
+This project is a simplified assembly language emulator written in C++.
+It simulates execution of assembly programs by modeling registers, memory (stack), and instruction flow.
+
+The emulator reads assembly-like source files, parses labels and instructions, and executes them sequentially while supporting jumps, function calls, branching, memory access, and recursion.
+
+The goal of the project is educational: to better understand how low-level programs interact with CPU state and memory.
+
+---
+
+## Supported Features
+
+### CPU Simulation
+
+* 32 general-purpose registers
+* Dedicated registers:
+
+  * `x0 / zero`
+  * `ra (return address)`
+  * `sp (stack pointer)`
+  * `a0`, `a1` for syscall-style operations
+
+### Memory
+
+* Stack-based memory model (20,000 bytes)
+* Supports byte, halfword, and word operations
+
+### Control Flow
+
+* Function calls and returns
+* Labels and jumps
+* Conditional branching
+* Recursion support
+
+### I/O (via ecall)
+
+* Print integer
+* Print character
+* Program termination
+
+---
+
+## Supported Instructions
+
+### Memory Operations
+
+```
 sw, sh, sb
-lw, lh, lb, li, mv
-ret, call, ecall( რამდენიმე ბრძანება), j
-addi, add, mul, sub, div, rem
-beqz, blt, ble, beq, bne, bgt, bge 
+lw, lh, lb
+li, mv
+```
 
-ამ ინსტრუქციებით დაწერილი ნებისმიერი სწორად დაწერილი კოდის გაშვება შესაძლებელია (რეკურსიისაც). 
+### Control Flow
 
-შენიშვნები:
-1.ემულატორი არ არის case sensitive  (loop: და LOOP: ერთი და იგივეა)
+```
+ret, call, j
+beqz, blt, ble, beq, bne, bgt, bge
+```
 
-2.კომენტარები ცხადია იწერება # ით
+### Arithmetic
 
-3. ფაილის დასაწყისში არ არის საჭირო .text
+```
+addi, add, sub, mul, div, rem
+```
 
-4. მძიმეების გამყენება შეიძლება თუმცა კოდი არ ამოწმებს რამდენად სწორად არის დასმული 
+Programs written using these instructions can be executed by the emulator.
 
-5. სამუშაოდ რეგისტრები არის x0(zero), sp(x2),ra(x1) და a0(x10). რეგსტრები მუშობს ორივე მნიშვნელობით.
-6. სულ გვაქ 32 რეგისტრი და 20 000 ბაიტის ზომის სტეკი თუმცა მათი შეცვლა მარტიად შეიძლება.
+---
+
+## Case Sensitivity & Syntax Rules
+
+* Instruction names and labels are **not case sensitive**
+* Comments begin with `#`
+* `.text` directive is optional and ignored
+* Commas in instructions are allowed but not strictly validated
+
+---
+
+## How to Compile and Run
+
+### Compile
+
+```bash
+g++ Emulator.cpp
+```
+
+### Run with an assembly program
+
+```bash
+./a.out primes.s
+```
+
+---
+
+## Example Programs
+
+The repository includes sample assembly programs:
+
+* Minimum of two numbers
+* Factorial
+* Fibonacci
+* Prime numbers in an interval
+
+Run them using:
+
+```bash
+./a.out min.s
+./a.out fact.s
+./a.out fib.s
+./a.out primes.s
+```
 
 
 
+## Author
 
+**Luka Lomadze**
+Computer Science Student — Backend & Systems Programming
